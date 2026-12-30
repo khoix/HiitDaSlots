@@ -1,3 +1,4 @@
+import { askConfirm } from "./AppDialogHost";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DndContext,
@@ -502,11 +503,12 @@ export default function WorkoutBuilderScreen({ onBack, onPlayPlan }: Props) {
     setCircuitLoopCounts((prev) => [...prev, 1]);
   };
 
-  const removeCircuit = (circuitIndex: number) => {
+  const removeCircuit = async (circuitIndex: number) => {
     if (circuits.length <= 1) return;
     if (circuits[circuitIndex].length > 0) {
-      const ok = window.confirm(
-        "Remove this circuit and all exercises in it?"
+      const ok = await askConfirm(
+        "Remove this circuit and all exercises in it?",
+        "Remove"
       );
       if (!ok) return;
     }

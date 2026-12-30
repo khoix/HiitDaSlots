@@ -15,6 +15,8 @@ import {
   resolveStrictExercisePool,
   setLastCompletedFromPlan,
 } from "./storage/workoutLibraryStorage";
+import { AppDialogHost, showNotice } from "./components/AppDialogHost";
+import { isItchBuild } from "./utils/buildTarget";
 import { BgmMusicProvider } from "./context/BgmMusicContext";
 import {
   SessionMediaProvider,
@@ -44,7 +46,8 @@ function buildPlanForOptions(options: SetupOptions): WorkoutPlan {
 
 function App() {
   const searchParams = new URLSearchParams(window.location.search);
-  const isDemoLauncher = searchParams.get("demoLauncher") === "1";
+  // itch.io file addresses change with every upload, so that build never links back to itself.
+  const isDemoLauncher = !isItchBuild && searchParams.get("demoLauncher") === "1";
   const launcherDemoUrl = searchParams.get("demoUrl");
 
   if (isDemoLauncher) {
@@ -73,7 +76,7 @@ function App() {
       setActiveSavedWorkoutName(null);
       setAppState("spinning");
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Could not generate workout.");
+      showNotice(e instanceof Error ? e.message : "Could not generate workout.");
     }
   };
 
@@ -86,7 +89,7 @@ function App() {
       setActiveSavedWorkoutName(null);
       setAppState("spinning");
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Could not regenerate workout.");
+      showNotice(e instanceof Error ? e.message : "Could not regenerate workout.");
     }
   };
 
@@ -234,6 +237,7 @@ function App() {
           )}
         </main>
       </div>
+      <AppDialogHost />
       </SessionMediaProvider>
     </BgmMusicProvider>
   );
