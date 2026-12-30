@@ -1,3 +1,5 @@
+import { isItchBuild } from "./buildTarget";
+
 function isMobileDevice(): boolean {
   if (typeof navigator === 'undefined') return false;
   return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -7,7 +9,7 @@ export function openDemoLink(url: string | undefined): void {
   if (!url || url.trim() === '') return;
   const trimmedUrl = url.trim();
 
-  if (!isMobileDevice()) {
+  if (isItchBuild || !isMobileDevice()) {
     window.open(trimmedUrl, '_blank', 'noopener,noreferrer');
     return;
   }

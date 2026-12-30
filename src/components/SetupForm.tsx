@@ -1,3 +1,4 @@
+import { showNotice } from './AppDialogHost';
 import React, { useMemo, useEffect, useState } from "react";
 import {
   WorkoutMode,
@@ -132,7 +133,7 @@ export default function SetupForm({ onComplete, onCancel }: Props) {
       strictPool
     );
     if (selectedMuscles.length > 0 && filtered.length === 0) {
-      alert(
+      showNotice(
         "No exercises in your library match the selected targets. Change targets or exercise source."
       );
       return false;
@@ -143,7 +144,7 @@ export default function SetupForm({ onComplete, onCancel }: Props) {
   const handleNext = () => {
     if (step === 1) {
       if (!isCatalogMode(exerciseSourceMode) && strictPool.length === 0) {
-        alert(
+        showNotice(
           "Add favorite exercises or save a workout first to use this exercise source."
         );
         return;

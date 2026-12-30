@@ -55,6 +55,12 @@ This app uses Vite `base` handling for assets and audio URLs. For example, if yo
 
 (See `vite.config.ts` and how `src/audio/soundManifest.ts` builds URLs using `import.meta.env.BASE_URL`.)
 
+## itch.io build
+
+- `npm run build:itch` builds with relative paths into `dist/itch`, checks itch.io's limits and packs `dist/hiitdaslots-itch-<date>-<commit>.zip` (needs `zip`).
+- `npm run test:itch` runs that build inside another site's frame, the way itch.io shows it (needs Playwright with Chromium).
+- Don't use `window.alert` or `window.confirm`: browsers block them in that frame. Use `showNotice` and `askConfirm` from `src/components/AppDialogHost.tsx`.
+
 ## Sound assets (required)
 
 This repo currently includes the sound **mapping docs**, but not the actual `.webm` audio files. Add your own clips under:

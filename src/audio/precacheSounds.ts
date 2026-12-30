@@ -1,3 +1,5 @@
+import { isItchBuild } from '@/utils/buildTarget';
+
 const PRECACHE_CACHE_NAME = 'hds-sounds-v1';
 const PRECACHE_SIGNATURE_KEY = 'hds:soundsPrecacheSignature:v1';
 
@@ -90,7 +92,9 @@ export async function precacheSounds({
 
   if (urls.length === 0) return;
 
-  if (typeof window === 'undefined' || !('caches' in window)) {
+  // itch.io serves each upload from a new folder on a domain shared with other projects, so
+  // stored copies would never be reused. Warm the HTTP cache only.
+  if (isItchBuild || typeof window === 'undefined' || !('caches' in window)) {
     await Promise.all(
       urls.map(async (url) => {
         await fetchBestEffort(url, signal);
